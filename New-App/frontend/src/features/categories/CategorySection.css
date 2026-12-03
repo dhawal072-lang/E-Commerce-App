@@ -1,0 +1,335 @@
+
+/* =========================================
+   STYLEVERSE — PREMIUM CATEGORY SECTION
+========================================= */
+
+.category-section {
+  width: calc(100% - 64px);
+  max-width: 1950px;
+  margin: 42px auto 65px;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.category-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.category-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+
+  color: #ed7439;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.category-heading h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  color: #242424;
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 800;
+  letter-spacing: -1.3px;
+  line-height: 1.2;
+}
+
+.category-heading h2::before,
+.category-heading h2::after {
+  content: "";
+  display: block;
+
+  width: 65px;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ed7439
+  );
+}
+
+.category-heading h2::after {
+  background: linear-gradient(
+    90deg,
+    #ed7439,
+    transparent
+  );
+}
+
+/* =========================================
+   CATEGORY GRID
+========================================= */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+
+  width: 100%;
+}
+
+/* =========================================
+   CATEGORY CARD
+========================================= */
+
+.category-card {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  height: 310px;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  border-radius: 17px;
+
+  background: #eee5dc;
+  text-decoration: none;
+
+  box-shadow: 0 5px 18px rgba(35, 30, 25, 0.055);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 13px 28px rgba(35, 30, 25, 0.12);
+}
+
+/* =========================================
+   CATEGORY IMAGE
+========================================= */
+
+.category-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.65s ease;
+}
+
+.category-card:hover .category-image {
+  transform: scale(1.055);
+}
+
+/* =========================================
+   IMAGE OVERLAY
+========================================= */
+
+.category-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    to top,
+    rgba(255, 247, 239, 0.97) 0%,
+    rgba(255, 247, 239, 0.84) 20%,
+    rgba(255, 247, 239, 0.16) 48%,
+    transparent 70%
+  );
+}
+
+/* =========================================
+   CATEGORY TEXT
+========================================= */
+
+.category-card-content {
+  position: absolute;
+  z-index: 2;
+
+  left: 24px;
+  right: 18px;
+  bottom: 19px;
+}
+
+.category-card-content h3 {
+  margin: 0 0 7px;
+
+  color: #171717;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+}
+
+.category-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #242424;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.category-link svg {
+  color: #ed7439;
+
+  transition: transform 0.25s ease;
+}
+
+.category-card:hover .category-link svg {
+  transform: translateX(5px);
+}
+
+/* =========================================
+   ORANGE UNDERLINE
+========================================= */
+
+.category-underline {
+  display: block;
+
+  width: 58px;
+  height: 3px;
+
+  margin-top: 11px;
+
+  background: #ed7439;
+  border-radius: 5px;
+
+  transition: width 0.3s ease;
+}
+
+.category-card:hover .category-underline {
+  width: 88px;
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.category-card:focus-visible {
+  outline: 3px solid #ed7439;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1500px) {
+  .category-card {
+    height: 335px;
+  }
+
+  .category-grid {
+    gap: 20px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+  .category-section {
+    width: calc(100% - 48px);
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .category-card {
+    height: 300px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+  .category-section {
+    width: calc(100% - 24px);
+    margin: 32px auto 45px;
+  }
+
+  .category-heading {
+    margin-bottom: 21px;
+  }
+
+  .category-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .category-heading h2 {
+    gap: 9px;
+    font-size: 25px;
+    letter-spacing: -0.8px;
+  }
+
+  .category-heading h2::before,
+  .category-heading h2::after {
+    width: 23px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .category-card {
+    height: 225px;
+    border-radius: 12px;
+  }
+
+  .category-card-content {
+    left: 12px;
+    right: 8px;
+    bottom: 12px;
+  }
+
+  .category-card-content h3 {
+    font-size: 21px;
+    margin-bottom: 6px;
+  }
+
+  .category-link {
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .category-link svg {
+    width: 15px;
+  }
+
+  .category-underline {
+    width: 38px;
+    height: 2px;
+    margin-top: 7px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .category-section *,
+  .category-section *::before,
+  .category-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

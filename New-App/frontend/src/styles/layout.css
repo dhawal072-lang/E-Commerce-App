@@ -1,0 +1,34 @@
+
+/* =========================================
+   STYLEVERSE — GLOBAL RESPONSIVE CONTAINER
+========================================= */
+
+.site-container {
+  width: calc(100% - 64px);
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+/* Laptop and smaller desktops */
+
+@media (max-width: 1200px) {
+  .site-container {
+    width: calc(100% - 48px);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .site-container {
+    width: calc(100% - 40px);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .site-container {
+    width: calc(100% - 32px);
+  }
+}

@@ -1,0 +1,525 @@
+
+/* =========================================
+   STYLEVERSE — PREMIUM HERO CAROUSEL
+========================================= */
+
+.hero-section {
+  --hero-bg: #f8e9df;
+  --hero-text: #242424;
+  --hero-muted: #55504d;
+  --hero-accent: #f47738;
+  --hero-button-text: #ffffff;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  /* Shared responsive desktop width */
+  width: calc(100% - 64px);
+  max-width: 1950px;
+  min-height: 450px;
+  margin: 22px auto;
+  padding: 55px 7%;
+
+  display: flex;
+  align-items: center;
+
+  color: var(--hero-text);
+  background: var(--hero-bg);
+  border-radius: 16px;
+
+  transition: background-color 0.7s ease;
+}
+
+/* =========================================
+   INDIVIDUAL CAMPAIGN THEMES
+========================================= */
+
+.hero-theme-summer {
+  --hero-bg: #f8e9df;
+  --hero-text: #29231f;
+  --hero-muted: #66584f;
+  --hero-accent: #ed7439;
+}
+
+.hero-theme-winter {
+  --hero-bg: #ded5c9;
+  --hero-text: #332a23;
+  --hero-muted: #65584c;
+  --hero-accent: #76513d;
+}
+
+.hero-theme-trending {
+  --hero-bg: #e7ded2;
+  --hero-text: #292720;
+  --hero-muted: #61594e;
+  --hero-accent: #8b3e45;
+}
+
+/* =========================================
+   IMAGE LAYER
+========================================= */
+
+.hero-image-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+
+  animation: heroLayerFade 0.8s ease both;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 30%;
+
+  animation: heroImageZoom 7s ease both;
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    var(--hero-bg) 0%,
+    color-mix(in srgb, var(--hero-bg) 96%, transparent) 25%,
+    color-mix(in srgb, var(--hero-bg) 76%, transparent) 38%,
+    color-mix(in srgb, var(--hero-bg) 25%, transparent) 53%,
+    transparent 70%
+  );
+
+  transition: background 0.7s ease;
+}
+
+/* =========================================
+   TEXT CONTENT
+========================================= */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  width: 48%;
+  max-width: 490px;
+
+  animation: heroTextIn 0.7s ease both;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+
+  color: var(--hero-accent);
+}
+
+.hero-content h1 {
+  margin: 0 0 16px;
+  max-width: 470px;
+
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -2px;
+  font-weight: 800;
+
+  color: var(--hero-text);
+}
+
+.hero-content p {
+  max-width: 390px;
+
+  font-size: 15px;
+  line-height: 1.75;
+
+  color: var(--hero-muted);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 26px;
+}
+
+.hero-primary-button,
+.hero-secondary-button {
+  min-height: 45px;
+  padding: 12px 21px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border-radius: 30px;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.hero-primary-button {
+  color: var(--hero-button-text);
+  background: var(--hero-accent);
+  border: 1px solid var(--hero-accent);
+}
+
+.hero-primary-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.92);
+}
+
+.hero-secondary-button {
+  color: var(--hero-text);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--hero-text);
+}
+
+.hero-secondary-button:hover {
+  color: #ffffff;
+  background: var(--hero-text);
+}
+
+/* =========================================
+   PROMOTIONAL LABEL
+========================================= */
+
+.hero-offer {
+  position: absolute;
+  z-index: 3;
+
+  top: 26px;
+  right: 28px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+
+  padding: 13px 18px;
+
+  color: #ffffff;
+  background: rgba(36, 36, 36, 0.90);
+
+  border-left: 3px solid var(--hero-accent);
+  border-radius: 5px;
+
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+
+  animation: heroOfferIn 0.65s ease both;
+}
+
+.hero-offer-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  opacity: 0.85;
+}
+
+.hero-offer strong {
+  font-size: 25px;
+  line-height: 1;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* =========================================
+   NAVIGATION ARROWS
+========================================= */
+
+.hero-arrow {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(36, 36, 36, 0.12);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.92);
+  color: #242424;
+
+  cursor: pointer;
+  opacity: 0;
+
+  transition:
+    opacity 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.hero-section:hover .hero-arrow,
+.hero-arrow:focus-visible {
+  opacity: 1;
+}
+
+.hero-arrow:hover {
+  color: #ffffff;
+  background: var(--hero-accent);
+}
+
+.hero-arrow-left {
+  left: 15px;
+}
+
+.hero-arrow-right {
+  right: 15px;
+}
+
+/* =========================================
+   SLIDER INDICATORS
+========================================= */
+
+.hero-dots {
+  position: absolute;
+  z-index: 4;
+
+  left: 7%;
+  bottom: 22px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.hero-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(36, 36, 36, 0.28);
+  cursor: pointer;
+
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+.hero-dot.active {
+  width: 25px;
+  border-radius: 10px;
+  background: var(--hero-accent);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes heroLayerFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroImageZoom {
+  from {
+    transform: scale(1.045);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroTextIn {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroOfferIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   LAPTOP / TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .hero-section {
+    width: calc(100% - 48px);
+    min-height: 350px;
+    padding: 40px 6%;
+  }
+
+  .hero-content {
+    width: 55%;
+  }
+
+  .hero-content h1 {
+    font-size: 45px;
+  }
+
+  .hero-offer {
+    top: 18px;
+    right: 18px;
+  }
+
+  .hero-dots {
+    left: 6%;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .hero-section {
+    width: calc(100% - 24px);
+    min-height: 430px;
+
+    margin: 12px auto;
+    padding: 38px 6%;
+
+    border-radius: 12px;
+  }
+
+  .hero-image {
+    object-position: center;
+  }
+
+  .hero-section::after {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--hero-bg) 96%, transparent),
+      color-mix(in srgb, var(--hero-bg) 68%, transparent)
+    );
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-content h1 {
+    max-width: 330px;
+    font-size: 42px;
+    letter-spacing: -1.5px;
+  }
+
+  .hero-content p {
+    max-width: 310px;
+    font-size: 14px;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .hero-buttons {
+    gap: 9px;
+    margin-top: 21px;
+  }
+
+  .hero-primary-button {
+    padding: 11px 17px;
+    font-size: 12px;
+  }
+
+  .hero-secondary-button {
+    display: none;
+  }
+
+  .hero-offer {
+    top: 15px;
+    right: 12px;
+    padding: 9px 12px;
+  }
+
+  .hero-offer-label {
+    font-size: 8px;
+  }
+
+  .hero-offer strong {
+    font-size: 19px;
+  }
+
+  .hero-arrow {
+    width: 32px;
+    height: 32px;
+    opacity: 1;
+  }
+
+  .hero-arrow-left {
+    left: 7px;
+  }
+
+  .hero-arrow-right {
+    right: 7px;
+  }
+
+  .hero-dots {
+    left: 6%;
+    bottom: 17px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section,
+  .hero-section *,
+  .hero-section *::before,
+  .hero-section *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
